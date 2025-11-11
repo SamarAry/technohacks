@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate Verification Portal - TechnoHacks</title>
+    
+    <style>
+        /* Define the specific colors for maximum accuracy */
+        :root {
+            --text-purple: #8a2be2;    /* Company name/Input border purple */
+            --symbol-purple: #9933ff;  /* Exact purple from the symbol/HACKS text */
+            --dark-text: #1a1a1a;      /* Very dark gray/near black for TECHNO */
+            --motto-gray: #4a4a4a;     /* Dark gray for motto */
+            --techno-blue: #0000ff;    /* Bright Blue for Verify button */
+            --techno-green: #008000;   /* Bright Green for Go Back/Apply buttons */
+            --light-background: #e0e6f7;
+        }
+
+        /* General Reset and Body Styling */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--light-background); 
+        }
+
+        /* Main Card Container Styling */
+        .verification-card {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 380px; 
+            text-align: center;
+            border: 1px solid rgba(138, 43, 226, 0.05); 
+        }
+
+        /* ------------------------------------- */
+        /* --- FINAL ACCURATE CSS LOGO SIMULATION --- */
+        /* ------------------------------------- */
+        .logo-container {
+            margin-bottom: 20px;
+        }
+
+        .logo-symbol-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 50px; 
+            margin-bottom: 5px;
+        }
+        
+        /* The Symbol is built using two parallelogram-like shapes made with borders */
+        .logo-half {
+            width: 30px; 
+            height: 30px; 
+            box-sizing: content-box;
+            position: relative;
+            /* Common line thickness */
+            border-width: 10px; 
+            border-style: solid;
+        }
+
+        /* The Left Purple Symbol */
+        .logo-purple-symbol {
+            border-color: var(--symbol-purple) var(--symbol-purple) transparent transparent;
+            transform: rotate(-45deg) skewX(20deg); 
+            margin-right: 5px;
+            position: relative;
+            z-index: 2; 
+        }
+        
+        /* The Right Black Symbol (Mirrored) */
+        .logo-black-symbol {
+            border-color: #000000 transparent #000000 #000000;
+            transform: rotate(135deg) skewX(20deg);
+            margin-left: -20px; 
+            position: relative;
+            z-index: 1; 
+        }
+
+        /* Logo Text: 'TECHNOHACKS' */
+        .logo-text-main {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-top: 5px;
+            color: var(--dark-text); /* TECHNO is dark gray/black */
+        }
+
+        .logo-text-main span {
+            color: var(--symbol-purple); /* HACKS is the symbol purple */
+        }
+
+        /* Logo Subtitle: "LET'S GROW TOGETHER" */
+        .logo-subtitle {
+            font-size: 10px;
+            color: var(--motto-gray);
+            letter-spacing: 1px;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+        
+        /* Company and Portal Titles */
+        .company-name {
+            font-size: 20px;
+            color: var(--text-purple);
+            font-weight: 700;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        .portal-title {
+            font-size: 17px;
+            color: #000;
+            font-weight: 500;
+            margin-bottom: 30px;
+        }
+
+        /* Input Field Styling */
+        .input-field {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border: 2px solid var(--text-purple);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            color: #666;
+            outline: none;
+            text-align: center;
+            font-weight: 400;
+        }
+
+        .input-field::placeholder {
+            color: #999;
+        }
+
+        /* Button Group Styling */
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        /* Common Button Styling */
+        .btn {
+            padding: 12px 0;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.2s, box-shadow 0.2s;
+            flex-grow: 1; 
+            color: #ffffff; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Primary (Verify) Button Styling */
+        .btn-primary {
+            width: 100%;
+            margin-bottom: 15px;
+            background-color: var(--techno-blue); 
+            box-shadow: 0 4px 8px rgba(0, 0, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: #0000cc; 
+        }
+
+        /* Secondary (Go Back/Apply) Button Styling */
+        .btn-secondary-green {
+            background-color: var(--techno-green); 
+            box-shadow: 0 4px 8px rgba(0, 128, 0, 0.3);
+        }
+
+        .btn-secondary-green:hover {
+            background-color: #006400; 
+        }
+
+        /* Symbols/Icons in Buttons */
+        .btn span {
+            margin-right: 5px; 
+            font-size: 18px;
+        }
+        
+    </style>
+    <script>
+        function verifyCertificate() {
+            const certID = document.getElementById('certificateId').value;
+            
+            // Check if the input field is empty
+            if (certID.trim() === "") {
+                alert("Please enter a Certificate ID before verifying.");
+            } else {
+                // *** THIS IS THE CONNECTION LOGIC ***
+                // Redirects the browser to the VERIFY.html page
+                window.location.href = 'VERIFY.html';
+                console.log(`Certificate ID submitted: ${certID}. Redirecting to VERIFY.html`);
+            }
+        }
+
+        function goBack() {
+            // Attempts to navigate the user back to the previous page
+            window.history.back();
+            console.log("Go Back button clicked. Attempting window.history.back()");
+        }
+
+        function applyForInternship() {
+            // This would typically navigate to the application page
+            alert("Redirecting to the Internship Application page!");
+            console.log("Apply for Internship button clicked.");
+        }
+    </script>
+</head>
+<body>
+
+    <div class="verification-card">
+        <div class="logo-container">
+            <div class="logo-symbol-container">
+                <div class="logo-half logo-purple-symbol"></div>
+                <div class="logo-half logo-black-symbol"></div>
+            </div>
+            
+            <div class="logo-text-main">TECHNO<span>HACKS</span></div>
+            <div class="logo-subtitle">LET'S GROW TOGETHER</div>
+        </div>
+
+        <div class="company-name">TechnoHacks Solutions Pvt. Ltd.</div>
+        <div class="portal-title">Certificate Verification Portal</div>
+
+        <input type="text" id="certificateId" class="input-field" placeholder="Enter Certificate ID">
+
+        <button class="btn btn-primary" onclick="verifyCertificate()">
+            Verify
+        </button>
+
+        <div class="button-group">
+            <button class="btn btn-secondary-green" onclick="goBack()">
+                <span>&larr;</span> Go Back
+            </button>
+
+            <button class="btn btn-secondary-green" onclick="applyForInternship()">
+                <span>&#x1F393;</span> Apply for Internship
+            </button>
+        </div>
+    </div>
+
+</body>
+</html>

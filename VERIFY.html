@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification Success - TechnoHacks</title>
+    
+    <style>
+        /* Define colors based on the video for consistency */
+        :root {
+            --card-border-purple: #8a2be2;
+            --main-text-purple: #9933ff; /* Purple for headings */
+            --success-green: #28a745; /* Vibrant green for checkmark */
+            --light-background: #e0e6f7;
+            --detail-icon-color: #343a40; /* Dark color for icons */
+            --techno-green: #008000;   /* Bright Green for Go Back button */
+        }
+
+        /* General Reset and Body Styling */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--light-background); 
+        }
+
+        /* Main Card Container Styling */
+        .verification-card {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 380px; 
+            text-align: center;
+            border: 1px solid rgba(138, 43, 226, 0.05); 
+        }
+
+        /* --- Header/Logo Area (Copied from index.html for visual context) --- */
+        .company-name {
+            font-size: 20px;
+            color: var(--card-border-purple);
+            font-weight: 700;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        .portal-title {
+            font-size: 17px;
+            color: #000;
+            font-weight: 500;
+            margin-bottom: 30px;
+        }
+
+        /* --- Verification Status Area --- */
+        .success-icon {
+            font-size: 60px;
+            color: var(--success-green);
+            margin-bottom: 10px;
+            line-height: 1;
+            display: inline-block;
+            background: rgba(40, 167, 69, 0.1);
+            border-radius: 50%;
+            padding: 5px;
+        }
+
+        .success-heading {
+            font-size: 20px;
+            color: var(--success-green);
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .details-heading {
+            font-size: 18px;
+            color: var(--main-text-purple);
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* --- Details List Styling --- */
+        .details-list {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+        }
+
+        .details-list li {
+            font-size: 15px;
+            padding: 8px 0;
+            border-bottom: 1px dashed #f0f0f0;
+            color: #333;
+            display: flex;
+            align-items: center;
+            line-height: 1.4;
+        }
+
+        .details-list li:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--detail-icon-color);
+            min-width: 140px;
+        }
+
+        .detail-value {
+            font-weight: 400;
+            color: #555;
+        }
+
+        /* --- Go Back Button Styles --- */
+        .btn {
+            padding: 12px 0;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.2s, box-shadow 0.2s;
+            color: #ffffff; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-secondary-green {
+            background-color: var(--techno-green); 
+            box-shadow: 0 4px 8px rgba(0, 128, 0, 0.3);
+        }
+
+        .btn-secondary-green:hover {
+            background-color: #006400; 
+        }
+
+        .btn span {
+            margin-right: 5px; 
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="verification-card">
+        <div class="company-name">TechnoHacks Solutions Pvt. Ltd.</div>
+        <div class="portal-title">Certificate Verification Portal</div>
+        
+        <div class="success-icon">
+            &#x2713;
+        </div>
+
+        <div class="success-heading">
+            Certificate Successfully Verified!
+        </div>
+
+        <div class="details-heading">
+            Certificate Details
+        </div>
+        
+        <ul class="details-list">
+            <li>
+                <span class="detail-label">&#x1F4CD; Certificate ID:</span> 
+                <span class="detail-value">TH11007</span>
+            </li>
+            <li>
+                <span class="detail-label">&#x1F464; Name:</span> 
+                <span class="detail-value">Mr. SATYAM BHARTI</span>
+            </li>
+            <li>
+                <span class="detail-label">&#x1F4BB; Domain:</span> 
+                <span class="detail-value">Web Design & Development</span>
+            </li>
+            <li>
+                <span class="detail-label">&#x1F4C5; Start Date:</span> 
+                <span class="detail-value">08/08/2025</span>
+            </li>
+            <li>
+                <span class="detail-label">&#x1F4C5; End Date:</span> 
+                <span class="detail-value">07/09/2025</span>
+            </li>
+            <li>
+                <span class="detail-label">&#x1F392; Batch Name:</span> 
+                <span class="detail-value">Batch 101</span>
+            </li>
+            <li>
+                <span class="detail-label">&#x1F3C5; Certificate Type:</span> 
+                <span class="detail-value">Internship Certificate</span>
+            </li>
+        </ul>
+        
+        <a href="index.html" class="btn btn-secondary-green" style="margin-top: 20px; display: block;">
+            <span>&larr;</span> Go Back
+        </a>
+    </div>
+
+</body>
+</html>
